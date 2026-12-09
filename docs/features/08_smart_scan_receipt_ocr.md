@@ -32,7 +32,11 @@ Smart Scan streamlines expense logging by eliminating manual keyboard typing. Us
 - [`lib/screens/smart_scan_screen.dart`](file:///d:/MERN/Personal/my-apps/finance-tracker/manikutti_mobile/lib/screens/smart_scan_screen.dart):
   - Camera / Gallery image picker using `image_picker` with on-device ML Kit OCR.
 - [`lib/screens/screenshots_screen.dart`](file:///d:/MERN/Personal/my-apps/finance-tracker/manikutti_mobile/lib/screens/screenshots_screen.dart):
-  - Gallery/Camera payment screenshot scanner with session history launching `ShareExpenseSheet`.
+  - Gallery/Camera payment screenshot scanner with session history launching `ShareExpenseSheet` and direct shortcut to `PaymentReceiptMakerScreen`.
+- [`lib/screens/payment_receipt_maker_screen.dart`](file:///d:/MERN/Personal/my-apps/finance-tracker/manikutti_mobile/lib/screens/payment_receipt_maker_screen.dart):
+  - Generates a shareable Manikutti Family Payment Receipt PNG (Paid To, ₹ Amount, Bank Account, Category, Date/Time, Note) via `RepaintBoundary` and shares to WhatsApp / system sheet via `com.abhilash.manikutti/share` with optional 1-tap ledger logging.
+- [`lib/services/screenshot_payee_rule_service.dart`](file:///d:/MERN/Personal/my-apps/finance-tracker/manikutti_mobile/lib/services/screenshot_payee_rule_service.dart):
+  - Supports per-rule `bankAccount` (`Canara Bank`, `SBI`, or `Auto` falling back to primary bank).
 - Native Plugins Used:
   - `google_mlkit_text_recognition`: On-device Latin script OCR.
   - `image_picker`: Device camera and gallery interface.

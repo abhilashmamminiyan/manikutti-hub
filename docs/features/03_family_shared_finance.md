@@ -120,3 +120,9 @@ Family Shared Finance allows members of a household to pool and track collective
   - Mobile `AddTransactionScreen` hides the `Family` ledger toggle button; `ShareExpenseSheet` limits targets to `Personal` and `Home Loan`.
   - Mobile `VoiceExpenseService` and Web `/api/ai/voice-expense` no longer auto-route spoken expenses into `Family`.
   - Web `AddRecordModal` blocks ad-hoc record creation when `pathname === '/family'`.
+
+---
+
+## 8. Role Resolution & Mobile Persistence Hardening
+- **`GET /api/sheets/family` & `resolveEffectivePermissions`**: Removed hardcoded `'abhilash' -> 'Basic'` override; empty roles fall back to `'Admin'` for configured `ADMIN_EMAILS`, and `'Admin'` always resolves full dashboard permissions.
+- **`POST /api/sheets/roles` (`assignMemberRole`)**: Allows Admin emails (`ADMIN_EMAILS`) to persist role updates from mobile `SettingsScreen` directly to `Family_Members` + Firestore so role switches survive app relaunches.

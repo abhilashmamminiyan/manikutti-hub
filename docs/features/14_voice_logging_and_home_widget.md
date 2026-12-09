@@ -108,3 +108,6 @@ This module provides fast, zero-friction expense logging and financial awareness
   - Broadcast actions route to `SmsWidgetActionReceiver`, which logs confirmed entries directly to `manikutti.db` (`transactions` table) via `SmsParserHelper.confirmPendingToPersonal()`, updates `BankBalanceService` native preferences, posts confirmation feedback, and refreshes all app widgets without launching the UI.
 - **Flutter Bridge (`MainActivity.kt`, `SmsDetectionService`)**:
   - Exposes MethodChannel `com.abhilash.manikutti/sms` (`hasSmsPermission`, `requestSmsPermission`, `scanRecentSms`, `getPendingSms`, `confirmPendingSms`, `dismissPendingSms`).
+- **Android Home Keypad & Voice Bank Selection**:
+  - `ManikuttiQuickLogWidgetProvider` includes an interactive `quick_log_bank_pill` (`ACTION_TOGGLE_BANK`) toggling `flutter.selected_bank_account` between `Canara Bank` (default) and `SBI`.
+  - `VoiceLoggingSheet`, `VoiceDialogScreen`, `VoiceExpenseService`, and `/api/ai/voice-expense` default to the user's primary bank (`Canara Bank`) and provide 1-tap `Canara Bank` / `SBI` override chips.

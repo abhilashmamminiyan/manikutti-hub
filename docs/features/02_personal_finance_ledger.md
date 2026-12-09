@@ -121,3 +121,15 @@ The Personal Finance Ledger enables individual users to record, categorize, insp
   1. **Exact EMI Repayment Auto-Log (Zero Confirmation)**: If an incoming or recently scanned debit SMS amount matches any configured EMI repayment amount (`±₹1` tolerance via `SmsParserHelper.matchesConfiguredEmiAmount`), `autoLogIfExactEmi()` logs it directly into `manikutti.db`, sets `emi_sms_confirmed_<YYYY-MM>`, posts an informational alert, and skips Yes/No confirmation.
   2. **All Other SMS — Notification & Widget Confirmation**: Shows `"Transaction detected — want to log?"` via Notification (`SmsWidgetActionReceiver`), Home Screen Widget (`ManikuttiHomeWidgetProvider`), and `DashboardScreen` banner. Confirming **Yes** inserts into SQLite `manikutti.db` (`transactions` table, UTC timestamp, `synced = 0`) for `Personal_Expenses` sync.
   - If an available balance was parsed, writes `flutter.sms_latest_balance_<bank>` & `flutter.sms_latest_balance_date_<bank>` so `BankBalanceService.init()` absorbs it automatically as the verified balance.
+
+---
+
+## 8. Primary Bank Default (`Canara Bank`), Transaction Editing & Simple Daily Mode (Added)
+- **Primary Bank Account (`BankBalanceService`, `SettingsScreen`)**:
+  - Persists `selected_bank_account` in `SharedPreferences` (defaults to `'Canara Bank'`), along with optional account last-4 digits (`bank_digits_canara`, `bank_digits_sbi`) for disambiguating generic bank SMS messages in `SmsParserHelper.detectBank()`.
+  - Wired across Voice AI (`VoiceExpenseService`, `VoiceLoggingSheet`, `VoiceDialogScreen`), Home Quick-Log Keypad Widget (`ManikuttiQuickLogWidgetProvider` `ACTION_TOGGLE_BANK`), Day 4/5 Salary auto-logging, SMS detection fallback, and Share-to-Log / Payee Rules.
+- **Full Transaction Editing (`AddTransactionScreen`, `TransactionsLogScreen`, `DashboardScreen`, `PUT /api/sheets/expense`)**:
+  - Tapping any transaction card (or edit pencil icon) opens `AddTransactionScreen(existingTransaction: t)` pre-filled with amount, note/title, category, bank account, type, and date, with an optional **"Remember title & bank for future SMS/screenshots"** Payee Rule shortcut.
+  - Updates local SQLite (`DbHelper.updateTransaction`) and calls `PUT /api/sheets/expense` matching by `originalDate` to update all columns (`Personal_Expenses!A:H` or `Family_Expenses!A:F`).
+- **Simple Daily View (`FeatureFlagService.simpleModeNotifier`, `SettingsScreen`, `DashboardScreen`)**:
+  - Toggleable simplified layout displaying balances, quick `Add` / `Voice` / `Receipt` actions, pending prompts/dues, and latest 5 transactions.

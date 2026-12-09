@@ -111,6 +111,6 @@ The Loans and EMI Tracker gives families complete visibility into outstanding li
     - Provides real-time calculation of Remaining Principal, Paid Principal, Remaining Interest, Paid Interest, and Interest Rates.
   - **Demo Role Experience ([`demo_role_home_screen.dart`](file:///d:/MERN/Personal/my-apps/finance-tracker/manikutti_mobile/lib/screens/demo_role_home_screen.dart))**: Dedicated screen for Mother and Brother with role `Demo`. Contains only:
     1. **SMS Expense Tracking**: Real-time bank SMS monitoring and pending queue actions.
-    2. **Zero-Confirmation EMI Auto-Log**: If Ajesh receives an EMI debit SMS, the app automatically confirms the payment without prompting, updates the ledger, and alerts Mom & Abhilash.
+    2. **Zero-Confirmation EMI Auto-Log**: If an EMI debit SMS matching `configured_emi_rules_v1` arrives, `SmsTransactionReceiver` logs it to SQLite, appends to `pending_emi_sms_sync_queue_v1`, and immediately posts `confirmMonthlyTracking` via background `HttpsURLConnection` (`syncPendingEmiQueueNow`) so `EMI_Monthly_Tracking`, `Family_Expenses`, `Loans` paid months, and FCM notifications to other family members fire right away even while the app is closed.
     3. **Fallback 1-Tap Manual Payment**: If the bank SMS fails or is delayed, allows Mother or Brother to mark the assigned loan as paid with 1 tap.
     4. **Repayment Schedule Tracking**: Interactive breakdown and month-by-month installment sheet viewer.
